@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:Kanit;
+  background:#eef2f7;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  margin:0;
+  transition:0.3s;
+}
+
+.box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  width:360px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  animation: fadeUp 0.8s ease;
+  transition:0.3s;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+  margin-bottom:10px;
+}
+
+p{
+  line-height:1.6;
+}
+
+button{
+  margin:5px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* DARK MODE */
+.dark{
+  background:#121212;
+}
+
+.dark .box{
+  background:#1e1e1e;
+  color:white;
+}
+
+.dark button{
+  background:#333;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2 id="title">เกี่ยวกับผม</h2>
+
+<p id="desc">
+สวัสดีครับ 👋<br><br>
+เว็บนี้ผมทำขึ้นมาเอง เผื่อใครสงสัยว่า “ไอ่หมอคนนี้คือใคร” 😆<br><br>
+
+ผมชื่อ <b>สรรพสิริ กนกสุวรรณกุล</b><br>
+ชื่อเล่น: บีช<br>
+อายุ: 17 (กำลังจะ 18 แล้ว)<br>
+สถานะ: โสด 😎<br><br>
+
+งานอดิเรก 🎧🎮💤<br>
+- ฟังเพลง<br>
+- เล่นเกม<br>
+- นอน 😴<br>
+- บางครั้งก็ฝึกเขียนโปรแกรม 💻<br><br>
+
+MBTI: INFJ<br><br>
+
+ขอบคุณที่เข้ามาอ่านนะครับ 🙏
+</p>
+
+<div>
+<button onclick="setLang('th')">ไทย</button>
+<button onclick="setLang('en')">English</button>
+</div>
+
+<div>
+<a href="index.html"><button>⬅️ Home</button></a>
+<a href="contact.html"><button>📩 Contact</button></a>
+</div>
+
+</div>
+
+<script>
+function setLang(lang){
+  if(lang==='th'){
+    title.innerText='เกี่ยวกับผม';
+    desc.innerHTML=`สวัสดีครับ 👋<br><br>
+เว็บนี้ผมทำขึ้นมาเอง เผื่อใครสงสัยว่า “ไอ่หมอคนนี้คือใคร” 😆<br><br>
+
+ผมชื่อ <b>สรรพสิริ กนกสุวรรณกุล</b><br>
+ชื่อเล่น: บีช<br>
+อายุ: 17 (กำลังจะ 18 แล้ว)<br>
+สถานะ: โสด 😎<br><br>
+
+งานอดิเรก 🎧🎮💤<br>
+- ฟังเพลง<br>
+- เล่นเกม<br>
+- นอน 😴<br>
+- บางครั้งก็ฝึกเขียนโปรแกรม 💻<br><br>
+
+MBTI: INFJ<br><br>
+
+ขอบคุณที่เข้ามาอ่านนะครับ 🙏`;
+  }else{
+    title.innerText='About Me';
+    desc.innerHTML=`Hello 👋<br><br>
+I made this website for anyone wondering who I am 😆<br><br>
+
+My name is <b>Sanpasiri Kanoksuwannakul</b><br>
+Nickname: Beach<br>
+Age: 17 (almost 18)<br>
+Status: Single 😎<br><br>
+
+Hobbies 🎧🎮💤<br>
+- Listening to music<br>
+- Playing games<br>
+- Sleeping 😴<br>
+- Sometimes practicing coding 💻<br><br>
+
+MBTI: INFJ<br><br>
+
+Thanks for visiting 🙏`;
+  }
+}
+
+// โหลด dark mode
+if(localStorage.getItem('dark')==='true'){
+  document.body.classList.add('dark');
+}
+</script>
+
+</body>
+</html>

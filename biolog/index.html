@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Link Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+
+<style>
+body{
+  font-family:Kanit;
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;margin:0;
+  transition:0.3s;
+
+  background: linear-gradient(-45deg, #4a90e2, #ff7a18, #6a11cb, #2575fc);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container{
+  width:360px;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  border:1px solid rgba(255,255,255,0.3);
+
+  animation: fadeUp 0.8s ease;
+  transition:0.3s;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+img{ width:90px; border-radius:50%; }
+
+.link{
+  display:block;
+  margin:10px 0;
+  padding:12px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.25s;
+}
+
+.link:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+.about{background:#4a90e2;}
+.ngl{background:#000;}
+.contact{background:#ff7a18;}
+
+button{
+  margin-top:10px;
+  padding:8px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* 🔥 DARK MODE */
+.dark {
+  background:#121212 !important;
+  animation:none;
+}
+
+.dark .container{
+  background:#1e1e1e;
+  color:white;
+}
+
+.dark .link{
+  opacity:0.9;
+}
+
+.dark button{
+  background:#333;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<img src="7de5dxk37ifb1.jpg">
+<h2>Me</h2>
+
+<a class="link about" href="about.html">👤 About Me</a>
+<a class="link ngl" href="https://ngl.link/s1x_ol">💬 NGL</a>
+<a class="link contact" href="contact.html">📩 Contact</a>
+
+<button onclick="toggleDark()">🌙 Dark Mode</button>
+</div>
+
+<script>
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  localStorage.setItem('dark', document.body.classList.contains('dark'));
+}
+
+window.onload = function(){
+  if(localStorage.getItem('dark') === 'true'){
+    document.body.classList.add('dark');
+  }
+}
+</script>
+
+</body>
+</html>
